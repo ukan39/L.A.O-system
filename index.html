@@ -354,7 +354,66 @@
     .note {
       color: var(--muted);
       font-size: 0.88rem;
+    }    /* シナリオ詳細モーダル */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 4, 6, 0.82);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
     }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #0e0e13;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: rgba(14, 14, 19, 0.9);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .modal-close:hover {
+      color: var(--glow);
+      border-color: var(--glow);
+    }
+
+    .card.clickable {
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card.clickable:hover {
+      transform: translateY(-2px);
+      border-color: rgba(232, 184, 120, 0.45);
+    }
+
   </style>
 </head>
 <body>
@@ -870,6 +929,24 @@
     <!-- ▲ キャラシ作成機能ここまで -->
 
   </main>
+  <!-- シナリオ詳細モーダル -->
+  <div class="modal-overlay" id="scenarioModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalCloseBtn" type="button">× 閉じる</button>
+      <h2 id="modalTitle" style="margin-top:0;padding-right:80px;"></h2>
+      <div id="modalMeta" class="note" style="margin-bottom:10px;"></div>
+      <div id="modalTags" class="chips" style="margin-bottom:18px;"></div>
+
+      <h3>こんな人におすすめ</h3>
+      <ul id="modalRecommend" style="margin-top:4px;padding-left:20px;font-size:0.94rem;"></ul>
+
+      <h3>シナリオの特徴</h3>
+      <p id="modalFeatures" style="margin-top:4px;white-space:pre-line;font-size:0.94rem;"></p>
+
+      <h3>導入</h3>
+      <p id="modalIntro" style="margin-top:4px;white-space:pre-line;color:var(--muted);font-size:0.93rem;"></p>
+    </div>
+  </div>
 
   <script>
     // タブ切り替え
@@ -971,26 +1048,7 @@
     ];
 
     const grid = document.getElementById("scenarioGrid");
-    function renderScenarios(tag = "all") {
-      grid.innerHTML = "";
-      scenarios
-        .filter(s => tag === "all" || s.tags.includes(tag))
-        .forEach(s => {
-          const card = document.createElement("div");
-          card.className = "card";
-          card.innerHTML = `
-            <h3>『${s.title}』</h3>
-            <div class="chips">${s.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
-            <p style="margin:0;color:var(--text);font-size:0.9rem;">${s.summary}</p>
-            <details>
-              <summary style="padding:8px 12px;font-size:0.86rem;">導入を読む</summary>
-              <div class="details-body">${s.intro}</div>
-            </details>
-          `;
-          grid.appendChild(card);
-        });
-    }
-    renderScenarios();
+    
 
     document.querySelectorAll(".tag-btn").forEach(btn => {
       btn.addEventListener("click", () => {
