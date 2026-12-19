@@ -8,7 +8,7 @@
     :root {
       --bg-deep: #070709;
       --bg-mid: #101014;
-      --panel: rgba(14, 14, 18, 0.78);
+      --panel: rgba(14, 14, 18, 0.82);
       --border: rgba(255, 224, 178, 0.14);
       --text: #eceae4;
       --muted: #a6a29a;
@@ -24,7 +24,7 @@
       font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
       background: var(--bg-deep);
       color: var(--text);
-      line-height: 1.8;
+      line-height: 1.85;
       overflow-x: hidden;
     }
 
@@ -50,7 +50,6 @@
       transform: translateY(2vh);
     }
 
-    /* 隙間から漏れる光 */
     .door-light {
       position: absolute;
       top: 0;
@@ -64,7 +63,6 @@
       animation: breathe 6s ease-in-out infinite;
     }
 
-    /* 少し開いた扉の板 */
     .door-leaf {
       position: absolute;
       inset: 0;
@@ -74,7 +72,6 @@
       border-right: 1px solid rgba(232, 184, 120, 0.25);
     }
 
-    /* 床に伸びる光の筋 */
     .floor-glow {
       position: absolute;
       bottom: -140px;
@@ -92,18 +89,18 @@
       50% { opacity: 1; }
     }
 
-    /* レイアウト */
+    /* ヘッダー・ナビ */
     header {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(7, 7, 9, 0.85);
+      background: rgba(7, 7, 9, 0.88);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-wrap {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 12px 16px;
       display: flex;
@@ -146,9 +143,9 @@
     }
 
     main {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
-      padding: 40px 16px 80px;
+      padding: 36px 16px 80px;
     }
 
     .page { display: none; }
@@ -164,12 +161,12 @@
       backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 28px 24px;
-      margin-bottom: 24px;
+      padding: 26px 22px;
+      margin-bottom: 22px;
     }
 
     h1 {
-      font-size: 1.9rem;
+      font-size: 2rem;
       letter-spacing: 0.08em;
       margin: 0 0 8px;
       color: var(--glow);
@@ -183,6 +180,12 @@
       color: var(--glow);
     }
 
+    h3 {
+      font-size: 1.05rem;
+      color: var(--glow);
+      margin: 18px 0 8px;
+    }
+
     .subtitle {
       color: var(--muted);
       margin: 0 0 24px;
@@ -191,7 +194,25 @@
 
     .hero {
       text-align: center;
-      padding: 72px 20px 56px;
+      padding: 68px 20px 48px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(232, 184, 120, 0.08);
+      color: var(--glow);
     }
 
     /* アコーディオン */
@@ -215,8 +236,8 @@
 
     .details-body {
       padding: 0 16px 16px;
-      color: var(--muted);
-      font-size: 0.95rem;
+      color: var(--text);
+      font-size: 0.94rem;
     }
 
     /* シナリオカード & 絞り込み */
@@ -224,7 +245,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .tag-btn {
@@ -246,19 +267,22 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 16px;
     }
 
     .card {
-      background: rgba(12, 12, 16, 0.72);
+      background: rgba(12, 12, 16, 0.78);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .card h3 {
-      margin: 0 0 8px;
+      margin: 0;
       font-size: 1.05rem;
       color: var(--glow);
     }
@@ -267,7 +291,6 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 10px;
     }
 
     .chip {
@@ -277,6 +300,34 @@
       background: rgba(255, 224, 178, 0.08);
       color: var(--muted);
     }
+
+    .card details {
+      margin: 4px 0 0;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .card .details-body {
+      white-space: pre-line;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* リプレイ会話 */
+    .log-line {
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      border-left: 2px solid var(--border);
+      background: rgba(0, 0, 0, 0.28);
+      font-size: 0.94rem;
+    }
+    .log-gm { border-left-color: var(--glow); }
+    .log-pl { border-left-color: #7ca8c9; }
+    .speaker {
+      font-weight: bold;
+      color: var(--glow);
+      margin-right: 6px;
+    }
+    .log-pl .speaker { color: #9fc5e0; }
 
     .copy-btn {
       background: rgba(232, 184, 120, 0.14);
@@ -297,6 +348,12 @@
       overflow-x: auto;
       font-size: 0.88rem;
       color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.88rem;
     }
   </style>
 </head>
@@ -329,31 +386,190 @@
     <section id="home" class="page active">
       <div class="hero">
         <h1>L.A.O. System</h1>
-        <p class="subtitle">In My World, You Live ― 私の世界で、あなたは生きる。</p>
+        <p class="subtitle">Live・Approach・Open ― 命の選択で、運命を切り開け！</p>
       </div>
       <div class="panel">
         <h2>はじめに</h2>
-        <p>卯冠卓で使用するオリジナルTRPGルールとシナリオを紹介するページです。GMが用意した「正解」はありません。あなたのキャラクターとして考え、行動した選択が世界を動かし、物語になります。</p>
-        <p>基本想定：1〜3人 ／ ボイセ2〜3時間、半テキ2〜4時間、完テキ3〜4時間以上<br>
-        連絡先：X（@watagashiukan）</p>
+        <p>御覧いただき、ありがとうございます。<br>
+        ここは<strong>卯冠（うかん）卓</strong>で使用するルールや遊べるシナリオを紹介するページです。楽しそうだなと思って頂ければ幸いです。</p>
+        <p><strong>オープンワールド型ドラマティックシミュレーションTRPG</strong><br>
+        <em>In My World, You Live: 私の世界で、あなたは生きる。</em></p>
+        <p>GMが用意した「正解」はありません、あなた自身の判断で世界を生きてください。NPCも世界も、あなたの都合では動きません。<br>
+        だからこそ、この卓ではロールすること自体を楽しんでほしいです。正しく解くことより、あなたのキャラクターとしてどう考え、どう行動するか。その選択が世界を動かし、物語になります。</p>
+        <p>ルールは難しくありません。迷ったら、まず「自分のキャラならどうするか」を考えてみてください。</p>
+      </div>
+      <div class="panel">
+        <h2>事前想定・連絡先</h2>
+        <p>すべてのシナリオはこの基準を前提に書いてあります。</p>
+        <ul>
+          <li>基本想定人数：1〜3人</li>
+          <li>プレイ時間目安：ボイセ2〜3時間程度 ／ 半テキ2〜4時間前後 ／ 完テキ3〜4時間以上（人数やシナリオによって変動）</li>
+          <li><strong>秘匿HO</strong>：基本的にシナリオには付属していませんが、好きな要素なので欲しい場合はリクエスト可能です。</li>
+          <li><strong>シナリオ作成リクエスト</strong>：可能。遊びたい作品のジャンル・世界観・テーマ・シチュエーションなどをもとにオリジナルシナリオを制作します。<br>
+          <span class="note">※既存シナリオの持ち込みによるGM依頼・既存作品の改変依頼は基本的にお受けしていません。</span></li>
+        </ul>
+        <p>連絡先：X「卯冠TRPG用」で検索 or <strong>@watagashiukan</strong></p>
       </div>
     </section>
 
     <!-- ルール -->
     <section id="rules" class="page">
       <div class="panel">
-        <h2>基本ルール（概要）</h2>
+        <h2>L.A.O. System ― あなたは、ごく普通の一般人 ―</h2>
+        <p>難しい計算も、技能値の暗記もありません。このシートを見ながら、直感で行動を選んでください。<br>
+        <strong>必要なもの：1D100、キャラシート、そして生きる意志。</strong></p>
+
         <details open>
-          <summary>① キャラクター作成</summary>
-          <div class="details-body">全ステータス基本値40から120ポイントを自由配分（上限100で自動成功）。未使用ポイントはそのままSS/POLの回復アイテムになります。</div>
+          <summary>① キャラクターを作る</summary>
+          <div class="details-body">
+            <p>あなたは、怪異や事件に巻き込まれた<strong>ごく普通の一般人</strong>です（「超能力や類する技能を保有していない人」という意味）。</p>
+            <p>すべての能力値は基本値 <strong>40</strong> から始まります。<strong>120ポイント</strong>を自由に振り分けてください。1つの能力値の上限は <strong>100</strong> です（100まで振り切るとそのステータスを用いた判定は自動成功）。</p>
+            <p>各ステータス項目（最低40）：筋力・知性・身軽さ・器用さ・頑丈さ・精神力・教養・魅力</p>
+            <p><strong>使わなかったポイント</strong>は、そのまま<strong>回復アイテム</strong>になります（回復量＝残したポイント数／SSまたはPOLのどちらかを回復／使用したら全量を消費）。</p>
+            <ul>
+              <li><strong>SS（Severe Strain／負荷・損傷）</strong>：初めは0。25増加する度にデバフ追加。</li>
+              <li><strong>POL（Pollution／汚染）</strong>：初めは0。25増加する度に人から遠のき怪異に近づく。</li>
+            </ul>
+          </div>
         </details>
+
         <details>
-          <summary>② 得意タグ・判定</summary>
-          <div class="details-body">得意タグは最大6個。1個ごとに全判定の目標値が-5。判定は1D100の下方判定で、タグがある行動は結果が1段階良くなります。</div>
+          <summary>② 得意タグ</summary>
+          <div class="details-body">
+            <p>あなたの得意なことを、<strong>最大6個まで</strong>自由に申告してください。<br>
+            例：見当／調査／怪談／料理／格闘／ドライブ／医療／詐称／逃走</p>
+            <ul>
+              <li>タグ1個につき、すべての判定の目標値が <strong>-5</strong></li>
+              <li>6個持つと、最大 <strong>-30</strong></li>
+              <li>タグを増やすほど幅は広がるが、判定は不利になる</li>
+            </ul>
+          </div>
         </details>
+
         <details>
-          <summary>Q&A・サプリ・L.A.O.light</summary>
-          <div class="details-body">ここにGoogleドキュメントのQ&A、ステータス減点サプリ、1on1向けダイスレス版「L.A.O.light」を流し込めます。</div>
+          <summary>③ 判定する・得意タグを使う</summary>
+          <div class="details-body">
+            <p>判定は <strong>1D100を1回</strong>振るだけ。<strong>使用するステータス値以下なら成功。</strong></p>
+            <table>
+              <tr><th>出目</th><th>結果</th></tr>
+              <tr><td>1〜5</td><td>クリティカル：大成功</td></tr>
+              <tr><td>96〜100</td><td>ファンブル：大失敗</td></tr>
+              <tr><td>それ以外</td><td>目標値以下なら成功</td></tr>
+            </table>
+            <p><strong>得意タグを使う：</strong>タグがある行動なら、結果が<strong>1段階良く</strong>なります。</p>
+            <table>
+              <tr><th>通常</th><th>タグ使用時</th></tr>
+              <tr><td>ファンブル</td><td>普通の失敗</td></tr>
+              <tr><td>失敗</td><td>代償付き成功</td></tr>
+              <tr><td>成功</td><td>代償付きクリティカル</td></tr>
+              <tr><td>クリティカル</td><td>クリティカルのまま</td></tr>
+            </table>
+            <p>タグを使うときは、<strong>具体的な行動</strong>として宣言してください。<br>
+            ×「見当を使用して判定します」 〇「怪しい本棚に見当を付け調査します」</p>
+            <p class="note">※代償付きクリティカルは普通のクリティカルと変わりません。偶発的ではなく自分から踏み込んで決定的成功をもぎ取るため「強引に踏み込んだ代償を支払う」イメージです。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>④ 失敗したとき</summary>
+          <div class="details-body">
+            <p>失敗しても終わりではありません。次のどちらかを選べます。</p>
+            <ol>
+              <li><strong>そのまま失敗する</strong></li>
+              <li><strong>代償を払って、成功に変更する</strong></li>
+            </ol>
+            <p>代償の例：負傷する／突然何もかもが怖くなる／時間を失う／貴重な所持品を失う／騒ぎになり注意を引く／重要な情報や機会を逃す</p>
+            <p class="note">※代償を払えない・払いたくない場合は失敗になります。代償の内容は状況に応じてGMが決めます。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>⑤ 戦闘・距離感・ダメージスケール</summary>
+          <div class="details-body">
+            <p>戦闘は抵抗ができる余地がある場合のみ発生します。攻撃は基本的に<strong>必中</strong>です。</p>
+            <table>
+              <tr><th>選択</th><th>効果</th></tr>
+              <tr><td><strong>受ける</strong></td><td>ダメージを全額受ける。次の自分の攻撃ダメージが2倍</td></tr>
+              <tr><td><strong>防御する</strong></td><td>ダメージを半分にする</td></tr>
+              <tr><td><strong>回避する</strong></td><td>ダメージを受けない。次の自分の手番を失う</td></tr>
+            </table>
+            <p><strong>戦闘系タグによる反撃：</strong>格闘・体術・武術などの戦闘系タグを持つなら、攻撃を受けたその場で反撃できます（必中／ダメージ半分／手番は失わない／反撃に反撃は不可）。</p>
+            <p><strong>組みつき：</strong>ゼロ距離では相手を拘束できます。抜け出すには得意なステータスに合わせたアプローチ（筋力・素早さ・知性・器用さ・魅力など）を宣言して判定します。</p>
+            <table>
+              <tr><th>距離</th><th>武器の例</th><th>特徴</th></tr>
+              <tr><td>遠距離</td><td>ライフル、猟銃</td><td>遠くから撃てる。リロード2ターン</td></tr>
+              <tr><td>中距離</td><td>拳銃、投擲物</td><td>中〜ゼロ距離まで狙える。リロード1ターン</td></tr>
+              <tr><td>近距離</td><td>バット、刃物</td><td>近〜ゼロ距離に届く</td></tr>
+              <tr><td>ゼロ距離</td><td>素手、組みつき</td><td>相手を拘束できる</td></tr>
+            </table>
+            <p><strong>ダメージスケール：</strong><br>
+            軽度（素手、小型刃物など）：<strong>1D10</strong><br>
+            中度（バット、拳銃、怪物の爪牙など）：<strong>2D10</strong><br>
+            重度（大型銃器、巨大怪異の強打など）：<strong>3D10</strong><br>
+            ※攻撃タグ適用時はダイス+1個（上限+1）。<br>
+            ※「そのまま受ける」を選択していた場合、その出目合計が2倍。<br>
+            ※頑丈さ10毎に最終ダメージから-1。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>⑥ POLの増加</summary>
+          <div class="details-body">
+            <p>怪異に関わると魂が汚染されます。<strong>現在のPOL値以下の出目なら、平常心を保てます。</strong></p>
+            <table>
+              <tr><th>恐怖の程度</th><th>POLダメージ</th><th>例</th></tr>
+              <tr><td>ちょっと怖い</td><td>1D10</td><td>幽霊・都市伝説</td></tr>
+              <tr><td>かなり怖い</td><td>2D10</td><td>妖怪・死の危険</td></tr>
+              <tr><td>絶望的</td><td>3D10</td><td>神格クラスと相対</td></tr>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>⑦ 行動の宣言（EIS／任意）</summary>
+          <div class="details-body">
+            <p>通常の行動は自由文でOKです。テキストセッションでは、以下の感情入力フォーマット（EIS）も任意で使えます。</p>
+            <ol>
+              <li><strong>【感情】</strong>：愛／友／同／喜／悩／怒／悲／冷／無視など</li>
+              <li><strong>【意図】</strong>：その態度をとる目的</li>
+              <li><strong>【発露】</strong>：PC自身の言葉または仕草</li>
+            </ol>
+            <p>例：①同：②相手の言い分に共感した：③頷く動作を取る。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>⑧ よくある質問（Q&amp;A）</summary>
+          <div class="details-body">
+            <p><strong>Q. 判定が要求される場所がよくわかりません</strong><br>
+            A. <strong>認識の更新（判定不要）：</strong>周囲の観察、資料や映像の確認、相手への質問、違和感の考察。<strong>事象への干渉（判定必要）：</strong>すでに動いている世界の流れや他者の意思・状況に介入し望む結果を引き寄せる行為。</p>
+            <p><strong>Q. 自動成功について教えてください</strong><br>
+            A. ステータスが100なら自動成功にできます。ファンブル・クリティカルは消失しますが、タグを絡めることで代償付きクリティカルは発動可能です。</p>
+            <p><strong>Q. ステータスの具体的な描写レベルは？</strong><br>
+            A. 0＝欠損・欠陥／1〜9＝重病・重症／10〜29＝軽傷・軽症／30〜49＝健康・平凡／50〜69＝一般・優秀／70〜89＝秀才・優秀／90〜99＝天才／100＝神に愛されしギフテッドor鍛え上げ極めた状態。</p>
+            <p><strong>Q. 技能タグの範囲が広すぎませんか？／具体例は？</strong><br>
+            A. その行為に時間と情熱をかけて努力し、自信と誇りを得た技術という定義です。「折り紙が得意なので紙質に詳しい」「昆虫採集が得意なので山の植生がわかる」など、どう使うかが大切です。</p>
+            <p><strong>Q. 回避を連発すれば無敵ですか？</strong><br>
+            A. いいえ。逃げ続けるなら戦闘から離れようとしているとみなされます。</p>
+            <p><strong>Q. 組みつかれたら筋力が低いと抜けられませんか？</strong><br>
+            A. いいえ。素早さ・知力・器用さ・魅力など、状況に合ったアプローチで脱出できます。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>サプリメント：減点／振り直しルール</summary>
+          <div class="details-body">
+            <p>ステータス値の最低40から引き算でポイントを振りなおし可能になります。筋力を0まで下げる代わりに知性を100にするなど、MINMAXすら可能に！</p>
+            <p>但しデフォルトの40を下回ると重めのペナルティが降りかかります。ステータスを0まで削った場合、その項目を用いた判定は<strong>自動失敗</strong>となり、クリティカル・ファンブルも発生せず、得意タグを使用しても成功にはなりません。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>L.A.O. light（1on1・ダイスレス版）</summary>
+          <div class="details-body">
+            <p>1on1向けにキャラシすら無くした究極のお手軽TRPGルール！シナリオに「あなた」として参加できます。</p>
+            <p>ダイス判定はありません。自分ならどうするか？を考えて宣言して頂くと、世界があなたの行動や言動に対して状況を返します。遊べるシナリオはL.A.O. Systemと同じです。</p>
+          </div>
         </details>
       </div>
     </section>
@@ -361,13 +577,17 @@
     <!-- シナリオ -->
     <section id="scenarios" class="page">
       <div class="panel">
-        <h2>シナリオ一覧</h2>
+        <h2>シナリオ一覧（14本）</h2>
+        <p class="note">各シナリオの「雰囲気」や「入り口」をつかむためのカタログです。物語の核心は伏せてあります。</p>
         <div class="filters" id="filterBar">
           <button class="tag-btn active" data-tag="all">すべて</button>
           <button class="tag-btn" data-tag="ホラー">ホラー</button>
           <button class="tag-btn" data-tag="ミステリー">ミステリー</button>
-          <button class="tag-btn" data-tag="学園">学園</button>
           <button class="tag-btn" data-tag="サバイバル">サバイバル</button>
+          <button class="tag-btn" data-tag="学園">学園</button>
+          <button class="tag-btn" data-tag="日常侵食">日常侵食</button>
+          <button class="tag-btn" data-tag="SF">SF</button>
+          <button class="tag-btn" data-tag="心理ホラー">心理ホラー</button>
         </div>
         <div class="grid" id="scenarioGrid"></div>
       </div>
@@ -377,18 +597,39 @@
     <section id="replay" class="page">
       <div class="panel">
         <h2>セッション例：深夜徘徊と迷子の少女</h2>
-        <p>GM：卯冠 ／ PL：AIPL（PC：ルピナス）</p>
-        <details>
+        <p class="note">L.A.O. System を使用した実際のセッションリプレイ風短編です。<br>
+        GM：卯冠 ／ PL：AIPL（PC：ルピナス・21歳・配信者/ニート）<br>
+        筋力45・知性65・身軽さ80・器用さ50・頑丈さ40・精神力55・教養75・魅力40 ／ 得意タグ：《駆け足》《トーク力》《動画編集》</p>
+
+        <div class="log-line log-gm"><span class="speaker">GM：</span>季節は晩秋。午前2時を回ったばかりの住宅街。暗い道を歩くきみの目に、裸足で何かから逃げてきたように縮こまっている少女が映る。</div>
+        <div class="log-line log-pl"><span class="speaker">PL：</span>警戒しつつも放っておけず近づき、《トーク力》で目線を合わせて声をかける。「大丈夫？ 寒いよね、おうちどのへんか覚えてる？」</div>
+        <div class="log-line log-gm"><span class="speaker">GM：</span>少女は「へんなゆめをみて、あわててにげてきたの」と涙ぐみながら服の裾を掴む。だが薄着・裸足なのに寒そうな素振り一つ見せない。そのとき、後ろから「ぬちゃぬちゃ」と粘着質な音が近づいてくる！</div>
+        <div class="log-line log-pl"><span class="speaker">PL：</span>少女を連れてコンビニへ飛び込む！ 【身軽】＋《駆け足》で判定→62で成功（通常成功を選択）。</div>
+        <div class="log-line log-gm"><span class="speaker">GM：</span>温かいココアを買って外へ出ると、音は消えていた。少女は屈託のない笑顔で告げる。「おうちのちかくには、たくさんひとがいるの」「たくさんのひとはね、たすけてっておうちにくるの」。おうちの名前は「ひがんいいん」。</div>
+        <div class="log-line log-pl"><span class="speaker">PL：</span>病院かと思い、近くの交番へ向かうことにする。しかし、今度は交番へ続く道の先からあの粘着質な音が！ 音を避けるため裏道へ回り道をする（知性判定31で成功）。</div>
+        <div class="log-line log-gm"><span class="speaker">GM：</span>遠回りして出た河川敷で、少女の顔色が一気に悪くなる。ルピナスが上着を貸し、周囲を確認したその瞬間――「ガンッ」という音。少女も上着も消え、冷えたココアの缶だけが転がり、服の裾には「何かに掴まれたような」感覚だけが残っていた。</div>
+        <div class="log-line log-pl"><span class="speaker">PL：</span>パニックになり、アクロバティックに身を捻って【身軽】＋《駆け足》で裾を振りほどき、大通りまで全力疾走！（判定59で成功）。</div>
+        <div class="log-line log-gm"><span class="speaker">GM：</span>「きゃっ」「なんで」という短い声が耳に残る。大通りで録画を確認すると、そこには「落としたココアを拾おうとかがむ少女」と「急にパニックになって逃げ去るルピナス」を茫然と見送る少女が映っていた。</div>
+        <div class="log-line log-gm"><span class="speaker">GM：</span>警察と戻っても少女はいなかった。後日、編集中にルピナスは気づいてしまう――全力で走り去ったはずなのに、カメラはなぜ「まったくブレずに」少女を映し続けていたのか。<strong>エンディングC「フィクション」</strong></div>
+
+        <details style="margin-top:20px;">
           <summary>アフタートーク・ネタバレを表示する</summary>
-          <div class="details-body">「ひがんいいん」の真相や、粘着質な音の移動構造など、本編のネタばらし部分をここに格納できます。</div>
+          <div class="details-body">
+            <p><strong>1. 粘着質な音の正体：</strong><br>
+            「ひがんいいん」から逃げ出してきた少女を“迎えに”来ていた存在。最初は後ろから追いかけ、コンビニに寄った間に通り過ぎて、今度は交番への道の先から戻ってきていた。</p>
+            <p><strong>2. 「ひがんいいん」の真相：</strong><br>
+            彼岸“医院”ではなく、正しくは<strong>『彼岸忌院』</strong>。忌み嫌われたものたちが集まる場所であり、「たすけてって言っている」のは彼らに追い立てられて彼岸へと追いやられた人たちだった。</p>
+          </div>
         </details>
       </div>
     </section>
 
     <!-- キャラシ -->
+    <!-- ▼ キャラシ見本（ここを編集） -->
     <section id="sheet" class="page">
       <div class="panel">
         <h2>キャラクターシート見本</h2>
+        <p class="note">※ここから項目を変更したい場合は、そのまま伝えてください。</p>
         <button class="copy-btn" id="copyBtn">テキストをコピー</button>
         <pre id="sheetText">PC名：
 年齢：
@@ -400,18 +641,26 @@
 大切なもの：
 生き残ってやりたいこと：
 
-SS：0 ／ POL：0
-筋力40／知性40／身軽さ40／器用さ40／頑丈さ40／精神力40／教養40／魅力40
+SS（負債）：0 ／ POL（汚染度）：0
+筋力：40（+0）
+知性：40（+0）
+身軽さ：40（+0）
+器用さ：40（+0）
+頑丈さ：40（+0）
+精神力：40（+0）
+教養：40（+0）
+魅力：40（+0）
 
 得意タグ（最大6個）：
-1.
-2.
-3.
-4.
-5.
-6.</pre>
+1. 
+2. 
+3. 
+4. 
+5. 
+6. </pre>
       </div>
     </section>
+    <!-- ▲ キャラシ見本ここまで -->
   </main>
 
   <script>
@@ -425,12 +674,92 @@ SS：0 ／ POL：0
       });
     });
 
-    // シナリオデータ（ここに追加するだけでカードが増えます）
+    // シナリオデータ（全14本）
     const scenarios = [
-      { title: "海開き", tags: ["ホラー", "日常侵食"], desc: "マンションのエレベーターに漂い始める磯の匂い。" },
-      { title: "貌を変えぬモノたち", tags: ["ホラー", "ミステリー", "サバイバル"], desc: "格安旅行パックで訪れた離島・神鳴島での二泊三日。" },
-      { title: "今日、こいにおちた。", tags: ["ホラー", "学園"], desc: "恋が叶うおまじないと、不釣り合いな名物カップル。" },
-      { title: "新人類創造計画", tags: ["ホラー", "サバイバル"], desc: "ガラス箱の外へ飛び出した、数センチの新人類の開拓。" }
+      {
+        title: "海開き",
+        tags: ["ホラー", "日常侵食"],
+        summary: "夏が近づくマンションで続く退去と補修工事。毎日利用するエレベーターに、磯の匂いと海の気配が忍び寄る。",
+        intro: "自宅マンションは補修工事のため階段が使えない。\n仕事へ向かうために乗り込んだエレベーターで、あなたはふと思う。\n……ん？ なんとなくエレベーターが磯臭い気がする。"
+      },
+      {
+        title: "貌を変えぬモノたち",
+        tags: ["ホラー", "ミステリー", "サバイバル"],
+        summary: "人口約500人の離島・神鳴島。格安旅行パックで訪れた温泉宿が舞台のサバイバルホラー。目標は生還。",
+        intro: "二泊三日の豪華旅！ 幻の名湯と海の幸、牧場の肉、沈没船ダイビング。\n地獄の連勤明けで疲れていたきみは、15,000円ポッキリの胡散臭い旅行パックに申し込んでしまう。"
+      },
+      {
+        title: "今日、こいにおちた。",
+        tags: ["ホラー", "学園"],
+        summary: "恋が叶うおまじないから生まれた、校内一不釣り合いな名物カップル。青春の陰で起きた、誰かの「こい」の物語。（1〜2人）",
+        intro: "所かまわずいちゃつく二人。けれど、あなたの知る彼女はもっと大人しい少女で、彼もあそこまで執着する男ではなかったはずだ。"
+      },
+      {
+        title: "きみに、かける",
+        tags: ["ホラー", "学園", "日常侵食"],
+        summary: "双子の姉を亡くした友人・遠野黒百合が始めた「なくしたものを見つけられるおまじない」。選択と余韻の物語。",
+        intro: "白い皿に水を張り、願いを込めて写真を撮ると探しているものにまつわる光景が映るという。\n「ねえ、これって本当に見つかると思う？」"
+      },
+      {
+        title: "きょう ふ になる",
+        tags: ["ホラー", "ミステリー", "日常侵食"],
+        summary: "味噌汁の「ふ」に人の顔が浮かび、「助けてくれ」と声が聞こえる――SNSでバズった都市伝説が現実になる。",
+        intro: "投稿から15分で10万閲覧・1万リプライ。\n君も噂を聞いて以来、味噌汁を飲むのが少し怖くなった。そして今日、その噂が事実だったことを知る。"
+      },
+      {
+        title: "狗哭山トンネル工事怪異譚",
+        tags: ["ホラー", "ミステリー", "サバイバル"],
+        summary: "山中のトンネル工事現場で多発する不審死・失踪。真相解明は任意、目標はPCの生還。",
+        intro: "朝のニュース番組から、着工から5年経っても完成の目処が立たない狗哭山トンネル工事と、関係者の相次ぐ失踪事件が報じられる。"
+      },
+      {
+        title: "新人類創造計画",
+        tags: ["ホラー", "SF", "サバイバル"],
+        summary: "体長わずか数センチの新人類となり、ガラス箱の外の巨大な世界をクラフトと知恵で開拓するSFサバイバル。",
+        intro: "禁足地の「境界線」に差し掛かったとき、世界が揺らぎ巨大な扉が現れた。\n『被検体逸脱。脱走警報を発令します』"
+      },
+      {
+        title: "天落の食卓",
+        tags: ["ホラー", "サバイバル"],
+        summary: "大人気の体験型「リアル神話脱出ゲーム」。ただしあなたの優秀さが、生還を保証するとは限らない。（2〜3人）",
+        intro: "ポストに投函された一枚のチラシ。日本神話の謎を解き、神職の階位を上げながら最奥の美しい女神を救い出すというイベントだったが……。"
+      },
+      {
+        title: "はいけい、あすへ",
+        tags: ["ホラー", "学園"],
+        summary: "事故で未来を失った少年少女。時を司る怪異「時の翁」から借りた力で、汚染を代償に過去へ干渉するマルチエンディング。",
+        intro: "「過去はどうしようもないだろ、と思っているそこのきみ！ 今ならきみに機会を上げよう！」\nきみが選んだ未来は、本当に二人が望んだ未来だろうか。"
+      },
+      {
+        title: "ひかり、こがれて",
+        tags: ["ホラー", "ミステリー"],
+        summary: "サービスエリアで拾った傷だらけの少女は、実験施設から逃げ出した被験者だった。真相を暴き世界に知らしめろ。",
+        intro: "休憩中のあなたの背後、垣根から突然少女が飛び出してきた。\n「こんにちは！ おなかすいた！」"
+      },
+      {
+        title: "本日、世界は終わります。",
+        tags: ["ホラー", "ミステリー", "サバイバル"],
+        summary: "突然の終末宣言と異形の徘徊。拠点を築くか脱出の手がかりを探すか、生存と選択のパンデミック。（1人〜）",
+        intro: "カフェのテレビで、ニュースキャスターが涙を流しながら告げる。\n「本日、世界が終わります。」直後、店の外から甲高い悲鳴が響き渡った。"
+      },
+      {
+        title: "のぞむもの、価値の行方",
+        tags: ["ホラー", "心理ホラー"],
+        summary: "不要なものを差し出して望むものを得る天秤のおまじない。7日間の時間経過とPCの行動で変化する選択型ホラー。",
+        intro: "友人の蓮未・椿が「あのおまじない、本当だった！」と嬉しそうに話す。以前とは違う苗字と家庭環境を、彼女は当然のように受け入れていた。"
+      },
+      {
+        title: "ライフソング",
+        tags: ["ホラー", "日常侵食"],
+        summary: "「夢が叶うおまじない」が噂になる町。夢の世界なら何にだってなれる――ヒーローか、ヴィランか。",
+        intro: "道を歩いていると、すれ違ったカップルが話していた。\n「ねぇねぇ、夢が叶うおまじない、知ってる？」"
+      },
+      {
+        title: "やがてあいになる",
+        tags: ["ホラー", "ミステリー"],
+        summary: "電車が1日2本しか来ない水路の美しい山間の町。「一度入ったら二度と出られない」噂の真相と、ある感情の物語。",
+        intro: "水路が巡り、まるで絵画のような町並み。電車がゆっくりと速度を落とし、駅へと滑り込んでいく。\n「まもなく、終点――」"
+      }
     ];
 
     const grid = document.getElementById("scenarioGrid");
@@ -444,7 +773,11 @@ SS：0 ／ POL：0
           card.innerHTML = `
             <h3>『${s.title}』</h3>
             <div class="chips">${s.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
-            <p style="margin:0;color:var(--muted);font-size:0.92rem;">${s.desc}</p>
+            <p style="margin:0;color:var(--text);font-size:0.9rem;">${s.summary}</p>
+            <details>
+              <summary style="padding:8px 12px;font-size:0.86rem;">導入を読む</summary>
+              <div class="details-body">${s.intro}</div>
+            </details>
           `;
           grid.appendChild(card);
         });
@@ -462,8 +795,9 @@ SS：0 ／ POL：0
     // キャラシコピー
     document.getElementById("copyBtn").addEventListener("click", () => {
       navigator.clipboard.writeText(document.getElementById("sheetText").innerText);
-      document.getElementById("copyBtn").textContent = "コピーしました";
-      setTimeout(() => document.getElementById("copyBtn").textContent = "テキストをコピー", 1800);
+      const b = document.getElementById("copyBtn");
+      b.textContent = "コピーしました";
+      setTimeout(() => b.textContent = "テキストをコピー", 1800);
     });
   </script>
 </body>
