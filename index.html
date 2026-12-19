@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卯冠卓 | L.A.O. System</title>
+  <style>
+    :root {
+      --bg-deep: #070709;
+      --bg-mid: #101014;
+      --panel: rgba(14, 14, 18, 0.78);
+      --border: rgba(255, 224, 178, 0.14);
+      --text: #eceae4;
+      --muted: #a6a29a;
+      --glow: #e8b878;
+      --glow-soft: rgba(232, 184, 120, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* 背景：暗闇にうっすら明かりが見える扉 */
+    .door-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 42%, rgba(232, 184, 120, 0.08) 0%, rgba(10, 10, 14, 0.96) 52%, #050507 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .door-frame {
+      position: relative;
+      width: 240px;
+      height: 440px;
+      background: #0c0c10;
+      border: 1px solid rgba(255, 224, 178, 0.08);
+      box-shadow: 0 0 90px rgba(232, 184, 120, 0.12);
+      transform: translateY(2vh);
+    }
+
+    /* 隙間から漏れる光 */
+    .door-light {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 18px;
+      height: 100%;
+      background: linear-gradient(180deg, #fff1d6 0%, #e8b878 55%, rgba(232, 184, 120, 0.35) 100%);
+      box-shadow:
+        0 0 28px 6px rgba(232, 184, 120, 0.45),
+        0 0 80px 18px rgba(232, 184, 120, 0.18);
+      animation: breathe 6s ease-in-out infinite;
+    }
+
+    /* 少し開いた扉の板 */
+    .door-leaf {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #0b0b0f 0%, #14141a 92%, #241c14 100%);
+      transform-origin: left center;
+      transform: perspective(700px) rotateY(-12deg);
+      border-right: 1px solid rgba(232, 184, 120, 0.25);
+    }
+
+    /* 床に伸びる光の筋 */
+    .floor-glow {
+      position: absolute;
+      bottom: -140px;
+      right: -90px;
+      width: 220px;
+      height: 160px;
+      background: linear-gradient(180deg, rgba(232, 184, 120, 0.16) 0%, rgba(232, 184, 120, 0) 100%);
+      clip-path: polygon(45% 0%, 62% 0%, 100% 100%, 0% 100%);
+      filter: blur(8px);
+      opacity: 0.75;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    /* レイアウト */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(7, 7, 9, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      color: var(--glow);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    nav button:hover,
+    nav button.active {
+      color: var(--text);
+      border-color: var(--border);
+      background: rgba(232, 184, 120, 0.08);
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 16px 80px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; animation: fadeIn 0.35s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      letter-spacing: 0.08em;
+      margin: 0 0 8px;
+      color: var(--glow);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-top: 0;
+      color: var(--glow);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 24px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 72px 20px 56px;
+    }
+
+    /* アコーディオン */
+    details {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 10px;
+      background: rgba(10, 10, 14, 0.55);
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 12px 16px;
+      color: var(--text);
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "＋ "; color: var(--glow); }
+    details[open] summary::before { content: "－ "; }
+
+    .details-body {
+      padding: 0 16px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* シナリオカード & 絞り込み */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+
+    .tag-btn.active {
+      background: rgba(232, 184, 120, 0.18);
+      color: var(--glow);
+      border-color: var(--glow);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(12, 12, 16, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--glow);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(255, 224, 178, 0.08);
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      background: rgba(232, 184, 120, 0.14);
+      border: 1px solid var(--glow);
+      color: var(--glow);
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      margin-bottom: 12px;
+    }
+
+    pre {
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 背景の扉 -->
+  <div class="door-bg" aria-hidden="true">
+    <div class="door-frame">
+      <div class="door-light"></div>
+      <div class="door-leaf"></div>
+      <div class="floor-glow"></div>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#">🕯️ L.A.O. System</a>
+      <nav>
+        <button class="active" data-page="home">トップ</button>
+        <button data-page="rules">ルール</button>
+        <button data-page="scenarios">シナリオ</button>
+        <button data-page="replay">リプレイ</button>
+        <button data-page="sheet">キャラシ</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- トップ -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <h1>L.A.O. System</h1>
+        <p class="subtitle">In My World, You Live ― 私の世界で、あなたは生きる。</p>
+      </div>
+      <div class="panel">
+        <h2>はじめに</h2>
+        <p>卯冠卓で使用するオリジナルTRPGルールとシナリオを紹介するページです。GMが用意した「正解」はありません。あなたのキャラクターとして考え、行動した選択が世界を動かし、物語になります。</p>
+        <p>基本想定：1〜3人 ／ ボイセ2〜3時間、半テキ2〜4時間、完テキ3〜4時間以上<br>
+        連絡先：X（@watagashiukan）</p>
+      </div>
+    </section>
+
+    <!-- ルール -->
+    <section id="rules" class="page">
+      <div class="panel">
+        <h2>基本ルール（概要）</h2>
+        <details open>
+          <summary>① キャラクター作成</summary>
+          <div class="details-body">全ステータス基本値40から120ポイントを自由配分（上限100で自動成功）。未使用ポイントはそのままSS/POLの回復アイテムになります。</div>
+        </details>
+        <details>
+          <summary>② 得意タグ・判定</summary>
+          <div class="details-body">得意タグは最大6個。1個ごとに全判定の目標値が-5。判定は1D100の下方判定で、タグがある行動は結果が1段階良くなります。</div>
+        </details>
+        <details>
+          <summary>Q&A・サプリ・L.A.O.light</summary>
+          <div class="details-body">ここにGoogleドキュメントのQ&A、ステータス減点サプリ、1on1向けダイスレス版「L.A.O.light」を流し込めます。</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- シナリオ -->
+    <section id="scenarios" class="page">
+      <div class="panel">
+        <h2>シナリオ一覧</h2>
+        <div class="filters" id="filterBar">
+          <button class="tag-btn active" data-tag="all">すべて</button>
+          <button class="tag-btn" data-tag="ホラー">ホラー</button>
+          <button class="tag-btn" data-tag="ミステリー">ミステリー</button>
+          <button class="tag-btn" data-tag="学園">学園</button>
+          <button class="tag-btn" data-tag="サバイバル">サバイバル</button>
+        </div>
+        <div class="grid" id="scenarioGrid"></div>
+      </div>
+    </section>
+
+    <!-- リプレイ -->
+    <section id="replay" class="page">
+      <div class="panel">
+        <h2>セッション例：深夜徘徊と迷子の少女</h2>
+        <p>GM：卯冠 ／ PL：AIPL（PC：ルピナス）</p>
+        <details>
+          <summary>アフタートーク・ネタバレを表示する</summary>
+          <div class="details-body">「ひがんいいん」の真相や、粘着質な音の移動構造など、本編のネタばらし部分をここに格納できます。</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- キャラシ -->
+    <section id="sheet" class="page">
+      <div class="panel">
+        <h2>キャラクターシート見本</h2>
+        <button class="copy-btn" id="copyBtn">テキストをコピー</button>
+        <pre id="sheetText">PC名：
+年齢：
+性別：
+職業・立場：
+ひとこと：
+経歴：
+性格：
+大切なもの：
+生き残ってやりたいこと：
+
+SS：0 ／ POL：0
+筋力40／知性40／身軽さ40／器用さ40／頑丈さ40／精神力40／教養40／魅力40
+
+得意タグ（最大6個）：
+1.
+2.
+3.
+4.
+5.
+6.</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // タブ切り替え
+    document.querySelectorAll("nav button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.page).classList.add("active");
+      });
+    });
+
+    // シナリオデータ（ここに追加するだけでカードが増えます）
+    const scenarios = [
+      { title: "海開き", tags: ["ホラー", "日常侵食"], desc: "マンションのエレベーターに漂い始める磯の匂い。" },
+      { title: "貌を変えぬモノたち", tags: ["ホラー", "ミステリー", "サバイバル"], desc: "格安旅行パックで訪れた離島・神鳴島での二泊三日。" },
+      { title: "今日、こいにおちた。", tags: ["ホラー", "学園"], desc: "恋が叶うおまじないと、不釣り合いな名物カップル。" },
+      { title: "新人類創造計画", tags: ["ホラー", "サバイバル"], desc: "ガラス箱の外へ飛び出した、数センチの新人類の開拓。" }
+    ];
+
+    const grid = document.getElementById("scenarioGrid");
+    function renderScenarios(tag = "all") {
+      grid.innerHTML = "";
+      scenarios
+        .filter(s => tag === "all" || s.tags.includes(tag))
+        .forEach(s => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <h3>『${s.title}』</h3>
+            <div class="chips">${s.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
+            <p style="margin:0;color:var(--muted);font-size:0.92rem;">${s.desc}</p>
+          `;
+          grid.appendChild(card);
+        });
+    }
+    renderScenarios();
+
+    document.querySelectorAll(".tag-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tag-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderScenarios(btn.dataset.tag);
+      });
+    });
+
+    // キャラシコピー
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("sheetText").innerText);
+      document.getElementById("copyBtn").textContent = "コピーしました";
+      setTimeout(() => document.getElementById("copyBtn").textContent = "テキストをコピー", 1800);
+    });
+  </script>
+</body>
+</html>
