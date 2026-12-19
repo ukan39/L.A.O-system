@@ -624,43 +624,251 @@
       </div>
     </section>
 
-    <!-- キャラシ -->
-    <!-- ▼ キャラシ見本（ここを編集） -->
+       <!-- ▼ キャラシ作成機能 -->
     <section id="sheet" class="page">
       <div class="panel">
-        <h2>キャラクターシート見本</h2>
-        <p class="note">※ここから項目を変更したい場合は、そのまま伝えてください。</p>
-        <button class="copy-btn" id="copyBtn">テキストをコピー</button>
-        <pre id="sheetText">PC名：
-年齢：
-性別：
-職業・立場：
-ひとこと：
-経歴：
-性格：
-大切なもの：
-生き残ってやりたいこと：
+        <h2>キャラクターシート作成</h2>
+        <p class="note">入力すると自動計算されます。ブラウザに自動保存されるので、途中離脱しても残ります。</p>
 
-SS（負債）：0 ／ POL（汚染度）：0
-筋力：40（+0）
-知性：40（+0）
-身軽さ：40（+0）
-器用さ：40（+0）
-頑丈さ：40（+0）
-精神力：40（+0）
-教養：40（+0）
-魅力：40（+0）
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="suppMode" />
+            <span>サプリ適用（40未満への減点・振り直しを許可）</span>
+          </label>
+          <span id="ptStatus" class="chip" style="padding:6px 12px;font-size:0.88rem;">残りpt: 120 / 120</span>
+          <span id="tagPenalty" class="chip" style="padding:6px 12px;font-size:0.88rem;">タグ補正: 0 (0個)</span>
+        </div>
 
-得意タグ（最大6個）：
-1. 
-2. 
-3. 
-4. 
-5. 
-6. </pre>
+        <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-bottom:16px;">
+          <label>PC名<br><input id="pcName" type="text" style="width:100%;padding:6px;background:#0b0b0f;color:var(--text);border:1px solid var(--border);border-radius:4px;"></label>
+          <label>年齢<br><input id="pcAge" type="text" style="width:100%;padding:6px;background:#0b0b0f;color:var(--text);border:1px solid var(--border);border-radius:4px;"></label>
+          <label>性別<br><input id="pcSex" type="text" style="width:100%;padding:6px;background:#0b0b0f;color:var(--text);border:1px solid var(--border);border-radius:4px;"></label>
+          <label>職業・立場<br><input id="pcJob" type="text" style="width:100%;padding:6px;background:#0b0b0f;color:var(--text);border:1px solid var(--border);border-radius:4px;"></label>
+        </div>
+
+        <label style="display:block;margin-bottom:10px;">ひとこと<br>
+          <input id="pcOneLine" type="text" style="width:100%;padding:6px;background:#0b0b0f;color:var(--text);border:1px solid var(--border);border-radius:4px;">
+        </label>
+
+        <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-bottom:16px;">
+          <label>経歴<br><textarea id="pcHistory" rows="2" style="width:100%;padding:6px;background:#0b0b0f;color:var(--text);border:1px solid var(--border);border-radius:4px;"></textarea></label>
+          <label>性格<br><textarea id="pcPersonality" rows="2" style="width:100%;padding:6px;background:#0b0b0f;color:var(--text);border:1px solid var(--border);border-radius:4px;"></textarea></label>
+          <label>大切なもの<br><textarea id="pcTreasure" rows="2" style="width:100%;padding:6px;background:#0b0b0f;color:var(--text);border:1px solid var(--border);border-radius:4px;"></textarea></label>
+          <label>生き残ってやりたいこと<br><textarea id="pcWish" rows="2" style="width:100%;padding:6px;background:#0b0b0f;color:var(--text);border:1px solid var(--border);border-radius:4px;"></textarea></label>
+        </div>
+
+        <h3>能力値（基本40＋追加pt）</h3>
+        <div id="statRows" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:18px;"></div>
+
+        <h3>得意タグ（最大6個）</h3>
+        <div id="tagRows" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:18px;"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <button class="copy-btn" id="copySheetBtn" type="button">シートをコピー</button>
+          <button class="copy-btn" id="copyPaletteBtn" type="button">チャパレをコピー</button>
+          <button class="tag-btn" id="exportJsonBtn" type="button" style="padding:8px 14px;">JSON書き出し</button>
+          <label class="tag-btn" style="padding:8px 14px;cursor:pointer;">
+            JSON読み込み<input id="importJsonInput" type="file" accept=".json" style="display:none;">
+          </label>
+          <button class="tag-btn" id="resetSheetBtn" type="button" style="padding:8px 14px;">リセット</button>
+        </div>
+
+        <pre id="sheetOutput"></pre>
+        <pre id="paletteOutput"></pre>
       </div>
     </section>
-    <!-- ▲ キャラシ見本ここまで -->
+
+    <script>
+      (function () {
+        const STATS = ["筋力", "知性", "身軽さ", "器用さ", "頑丈さ", "精神力", "教養", "魅力"];
+        const STORAGE_KEY = "lao_character_sheet_v1";
+
+        const statRows = document.getElementById("statRows");
+        const tagRows = document.getElementById("tagRows");
+
+        // 能力値入力欄を生成
+        STATS.forEach(name => {
+          const box = document.createElement("div");
+          box.style.cssText = "border:1px solid var(--border);padding:8px;border-radius:4px;background:rgba(0,0,0,0.35);";
+          box.innerHTML = `
+            <div style="display:flex;justify-content:space-between;font-size:0.9rem;">
+              <span>${name}</span>
+              <strong id="val_${name}">40</strong>
+            </div>
+            <input type="number" class="stat-add" data-stat="${name}" value="0" step="5"
+              style="width:100%;margin-top:6px;padding:4px 6px;background:#0b0b0f;color:var(--text);border:1px solid var(--border);border-radius:4px;">
+            <small id="note_${name}" class="note"></small>
+          `;
+          statRows.appendChild(box);
+        });
+
+        // 得意タグ入力欄を生成
+        for (let i = 0; i < 6; i++) {
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.placeholder = `タグ ${i + 1}`;
+          inp.className = "tag-input";
+          inp.style.cssText = "padding:6px;background:#0b0b0f;color:var(--text);border:1px solid var(--border);border-radius:4px;";
+          tagRows.appendChild(inp);
+        }
+
+        const fields = ["pcName", "pcAge", "pcSex", "pcJob", "pcOneLine", "pcHistory", "pcPersonality", "pcTreasure", "pcWish"];
+
+        function getState() {
+          const add = {};
+          document.querySelectorAll(".stat-add").forEach(el => {
+            add[el.dataset.stat] = Number(el.value) || 0;
+          });
+          const tags = Array.from(document.querySelectorAll(".tag-input")).map(el => el.value.trim());
+          const info = {};
+          fields.forEach(id => { info[id] = document.getElementById(id).value; });
+          return { supp: document.getElementById("suppMode").checked, add, tags, info };
+        }
+
+        function setState(state) {
+          if (!state) return;
+          document.getElementById("suppMode").checked = Boolean(state.supp);
+          fields.forEach(id => {
+            if (state.info && id in state.info) document.getElementById(id).value = state.info[id];
+          });
+          document.querySelectorAll(".stat-add").forEach(el => {
+            if (state.add && el.dataset.stat in state.add) el.value = state.add[el.dataset.stat];
+          });
+          const tagEls = document.querySelectorAll(".tag-input");
+          (state.tags || []).forEach((t, idx) => { if (tagEls[idx]) tagEls[idx].value = t; });
+        }
+
+        function update() {
+          const state = getState();
+          const minAllowed = state.supp ? 0 : 40;
+          let usedAdd = 0;
+
+          const totals = {};
+          STATS.forEach(name => {
+            let addVal = state.add[name];
+            let total = 40 + addVal;
+            if (total < minAllowed) {
+              total = minAllowed;
+              addVal = total - 40;
+            }
+            if (total > 100) {
+              total = 100;
+              addVal = 60;
+            }
+            totals[name] = total;
+            usedAdd += addVal;
+
+            document.getElementById(`val_${name}`).textContent = total;
+            const noteEl = document.getElementById(`note_${name}`);
+            if (total === 0) {
+              noteEl.textContent = "自動失敗";
+              noteEl.style.color = "#e07a7a";
+            } else if (total === 100) {
+              noteEl.textContent = "自動成功";
+              noteEl.style.color = "var(--glow)";
+            } else if (total < 40) {
+              noteEl.textContent = "減点ペナルティあり";
+              noteEl.style.color = "#e0a96d";
+            } else {
+              noteEl.textContent = `追加 ${addVal >= 0 ? "+" : ""}${addVal}`;
+              noteEl.style.color = "var(--muted)";
+            }
+          });
+
+          const remain = 120 - usedAdd;
+          const ptEl = document.getElementById("ptStatus");
+          ptEl.textContent = `残りpt: ${remain} / 120`;
+          ptEl.style.color = remain < 0 ? "#e07a7a" : "var(--glow)";
+
+          const activeTags = state.tags.filter(Boolean);
+          const penalty = -(activeTags.length * 5);
+          document.getElementById("tagPenalty").textContent = `タグ補正: ${penalty} (${activeTags.length}個)`;
+
+          const sheetText = [
+            `PC名：${state.info.pcName || "（未入力）"}`,
+            `年齢：${state.info.pcAge || "-"} ／ 性別：${state.info.pcSex || "-"} ／ 職業・立場：${state.info.pcJob || "-"}`,
+            `ひとこと：${state.info.pcOneLine || "-"}`,
+            `経歴：${state.info.pcHistory || "-"}`,
+            `性格：${state.info.pcPersonality || "-"}`,
+            `大切なもの：${state.info.pcTreasure || "-"}`,
+            `生き残ってやりたいこと：${state.info.pcWish || "-"}`,
+            ``,
+            `SS：0 ／ POL：0 ／ 未使用pt（回復目安）：${Math.max(0, remain)}`,
+            STATS.map(s => `${s}${totals[s]}`).join("・"),
+            `得意タグ（補正${penalty}）：${activeTags.length ? activeTags.join("／") : "なし"}`
+          ].join("\n");
+
+          const paletteText = [
+            `// L.A.O. System チャパレ（タグ補正 ${penalty}）`,
+            ...STATS.map(s => {
+              const target = Math.max(0, totals[s] + penalty);
+              return `1d100<=${target} 【${s}（タグ込${target}）】`;
+            })
+          ].join("\n");
+
+          document.getElementById("sheetOutput").textContent = sheetText;
+          document.getElementById("paletteOutput").textContent = paletteText;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        document.querySelectorAll("#sheet input, #sheet textarea").forEach(el => {
+          el.addEventListener("input", update);
+          el.addEventListener("change", update);
+        });
+
+        function copyWithFeedback(btnId, text) {
+          navigator.clipboard.writeText(text);
+          const btn = document.getElementById(btnId);
+          const orig = btn.textContent;
+          btn.textContent = "コピーしました";
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        }
+
+        document.getElementById("copySheetBtn").addEventListener("click", () => {
+          copyWithFeedback("copySheetBtn", document.getElementById("sheetOutput").textContent);
+        });
+        document.getElementById("copyPaletteBtn").addEventListener("click", () => {
+          copyWithFeedback("copyPaletteBtn", document.getElementById("paletteOutput").textContent);
+        });
+
+        document.getElementById("exportJsonBtn").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(getState(), null, 2)], { type: "application/json" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `${document.getElementById("pcName").value || "lao_pc"}.json`;
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
+
+        document.getElementById("importJsonInput").addEventListener("change", e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              setState(JSON.parse(reader.result));
+              update();
+            } catch {
+              alert("JSONの読み込みに失敗しました。");
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById("resetSheetBtn").addEventListener("click", () => {
+          localStorage.removeItem(STORAGE_KEY);
+          location.reload();
+        });
+
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          setState(saved);
+        } catch {}
+        update();
+      })();
+    </script>
+    <!-- ▲ キャラシ作成機能ここまで -->
+
   </main>
 
   <script>
@@ -792,13 +1000,7 @@ SS（負債）：0 ／ POL（汚染度）：0
       });
     });
 
-    // キャラシコピー
-    document.getElementById("copyBtn").addEventListener("click", () => {
-      navigator.clipboard.writeText(document.getElementById("sheetText").innerText);
-      const b = document.getElementById("copyBtn");
-      b.textContent = "コピーしました";
-      setTimeout(() => b.textContent = "テキストをコピー", 1800);
-    });
+   
   </script>
 </body>
 </html>
